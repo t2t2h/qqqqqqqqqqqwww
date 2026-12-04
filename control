@@ -1,0 +1,9 @@
+Package: com.aflatoon.kurdi
+Name: AflatoonKurdi
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Description: Aflatoon x Kurdi — Number Sender الكامل (17 خياراً + عدد مخصص 1-100 + ضغط عند الاكتمال + خانة التجربة) + تفكيك الحروف + منيو أسود/أزرق غامق. حقوق: أفلاطون وكردي.
+Maintainer: Aflatoon & Kurdi
+Author: Aflatoon (أفلاطون) & Kurdi (كردي)
+Section: Tweaks
+Depends:
