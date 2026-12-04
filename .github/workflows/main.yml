@@ -1,0 +1,44 @@
+name: Build AflatoonKurdi dylib
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          brew install ldid make
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Build dylib
+        run: |
+          export THEOS="$HOME/theos"
+          export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
+          make clean || true
+          make FINALPACKAGE=1
+
+      - name: Collect dylib
+        run: |
+          mkdir -p dist
+          find .theos/obj -name "*.dylib" -exec cp {} dist/ \;
+          ls -la dist
+          file dist/*.dylib || true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AflatoonKurdi-dylib
+          path: dist/*.dylib
+          if-no-files-found: error
